@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clientes — Hidrauldiesel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hd-clientes.css">
+  <script src="../shared/hd-api.js"></script>
+  <script src="../shared/hd-auth.js"></script>
+  <link rel="stylesheet" href="../shared/hd-nav.css">
+</head>
+<body>
+
+<aside>
+  <div class="logo-wrap">
+    <img src="../imagens/Design sem nome (6).png" alt="" class="logo-img">
+  </div>
+  <div class="logo-divider"></div>
+  <nav>
+    <a href="../dashboard/">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a href="../lista-os/">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      Ordens de serviço
+    </a>
+
+    <div class="nav-group" id="nav-group-cad">
+      <div class="nav-group-toggle" onclick="toggleNavGroup('nav-group-cad')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="M3 7l9 6 9-6"/></svg>
+        Cadastros
+        <span class="nav-arrow" id="arrow-nav-group-cad">&#9656;</span>
+      </div>
+      <div class="nav-submenu" id="sub-nav-group-cad">
+        <a href="../clientes/" class="nav-submenu-item">Clientes</a>
+        <a href="../estoque/" class="nav-submenu-item">Estoque</a>
+        <a href="../servicos/" class="nav-submenu-item">Serviços</a>
+      </div>
+    </div>
+
+    <div class="nav-group" id="nav-group-func">
+      <div class="nav-group-toggle" onclick="toggleNavGroup('nav-group-func')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Funcionários
+        <span class="nav-arrow" id="arrow-nav-group-func">&#9656;</span>
+      </div>
+      <div class="nav-submenu" id="sub-nav-group-func">
+        <a href="../funcionarios/" class="nav-submenu-item">Funcionários</a>
+
+        <a href="../folha/" class="nav-submenu-item">Folha de Pagamento</a>
+        <a href="../vale-transporte/" class="nav-submenu-item">Vales</a>
+        <a href="../comissionamento/" class="nav-submenu-item">Comissionamento</a>
+        <a href="../ponto/" class="nav-submenu-item">Ponto</a>
+      </div>
+    </div>
+    <a href="../historico/">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Histórico
+    </a>
+    <div class="nav-group" id="nav-group-fin">
+      <div class="nav-group-toggle" onclick="toggleNavGroup('nav-group-fin')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        Financeiro <span class="nav-arrow" id="arrow-nav-group-fin">&#9656;</span>
+      </div>
+      <div class="nav-submenu" id="sub-nav-group-fin">
+        <a href="../financeiro/" class="nav-submenu-item">Faturamento</a>
+      </div>
+    </div>
+      <a href="../configuracoes/"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Configurações</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <strong>João Mecânico</strong>
+    Hidrauldiesel
+  </div>
+</aside>
+
+<main>
+  <header>
+    <div class="header-left">
+      <span class="page-title">Clientes</span>
+      <span class="page-date" id="page-date"></span>
+    </div>
+    <div class="header-right">
+      <span class="bling-info-tag">⚡ Dados via Bling</span>
+      <button class="btn btn-primary" id="btn-novo-cliente">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        Novo cliente
+      </button>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total de clientes</div>
+        <div class="kpi-value" id="kpi-total">—</div>
+        <div class="kpi-sub">carregados do Bling</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Ativos</div>
+        <div class="kpi-value" id="kpi-ativos">—</div>
+        <div class="kpi-sub">situação ativa no Bling</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pessoa Física</div>
+        <div class="kpi-value" id="kpi-pf">—</div>
+        <div class="kpi-sub">CPF cadastrado</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pessoa Jurídica</div>
+        <div class="kpi-value" id="kpi-pj">—</div>
+        <div class="kpi-sub">CNPJ cadastrado</div>
+      </div>
+    </div>
+
+    <!-- Search + Filters -->
+    <div class="filter-row">
+      <div class="search-wrap">
+        <svg class="search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Buscar por nome, CPF ou CNPJ…">
+      </div>
+      <div class="filter-btns">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="A">Ativos</button>
+        <button class="filter-btn" data-filter="I">Inativos</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>CPF / CNPJ</th>
+            <th>Telefone</th>
+            <th>E-mail</th>
+            <th>Situação</th>
+          </tr>
+        </thead>
+        <tbody id="clientesTableBody">
+          <tr id="tr-loading">
+            <td colspan="5" style="text-align:center;padding:32px;color:var(--muted)">Carregando clientes...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</main>
+
+<!-- ═══ MODAL: NOVO CLIENTE ═══ -->
+<div id="modal-novo-cliente" class="modal-overlay" style="display:none">
+  <div class="modal-box modal-cliente">
+
+    <div class="modal-cliente-header">
+      <h3 class="modal-cliente-title">Novo cliente</h3>
+      <button class="modal-fechar-btn" id="modal-cliente-fechar">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Tipo toggle -->
+    <div class="tipo-toggle">
+      <button class="tipo-btn active" data-tipo="PF">Pessoa Física</button>
+      <button class="tipo-btn" data-tipo="PJ">Pessoa Jurídica</button>
+    </div>
+
+    <!-- Dados principais -->
+    <div class="modal-section-title">Dados principais</div>
+    <div class="modal-grid">
+      <div class="modal-field modal-field-full">
+        <label>Nome / Razão Social <span class="req">*</span></label>
+        <input type="text" id="cli-nome" placeholder="Nome completo ou Razão Social"/>
+      </div>
+      <div class="modal-field">
+        <label id="cli-doc-label">CPF <span class="req">*</span></label>
+        <input type="text" id="cli-doc" placeholder="000.000.000-00"/>
+      </div>
+      <div class="modal-field">
+        <label id="cli-rg-label">RG</label>
+        <input type="text" id="cli-rg" placeholder="0000000"/>
+      </div>
+      <div class="modal-field">
+        <label>E-mail</label>
+        <input type="email" id="cli-email" placeholder="email@exemplo.com"/>
+      </div>
+      <div class="modal-field">
+        <label>Telefone</label>
+        <input type="text" id="cli-telefone" placeholder="(11) 3333-4444"/>
+      </div>
+      <div class="modal-field">
+        <label>Celular</label>
+        <input type="text" id="cli-celular" placeholder="(11) 99999-9999"/>
+      </div>
+    </div>
+
+    <!-- Endereço -->
+    <div class="modal-section-title">Endereço</div>
+    <div class="modal-grid">
+      <div class="modal-field">
+        <label>CEP</label>
+        <input type="text" id="cli-cep" placeholder="00000-000" maxlength="9"/>
+      </div>
+      <div class="modal-field modal-field-2col">
+        <label>Logradouro</label>
+        <input type="text" id="cli-logradouro" placeholder="Rua, Avenida…"/>
+      </div>
+      <div class="modal-field">
+        <label>Número</label>
+        <input type="text" id="cli-numero" placeholder="123"/>
+      </div>
+      <div class="modal-field">
+        <label>Complemento</label>
+        <input type="text" id="cli-complemento" placeholder="Apto, Sala…"/>
+      </div>
+      <div class="modal-field">
+        <label>Bairro</label>
+        <input type="text" id="cli-bairro"/>
+      </div>
+      <div class="modal-field">
+        <label>Cidade</label>
+        <input type="text" id="cli-cidade"/>
+      </div>
+      <div class="modal-field modal-field-uf">
+        <label>UF</label>
+        <input type="text" id="cli-uf" maxlength="2"/>
+      </div>
+    </div>
+
+    <div id="cli-erro" class="cli-erro" style="display:none"></div>
+
+    <div class="modal-cliente-footer">
+      <button class="btn" id="btn-cancelar-cliente">Cancelar</button>
+      <button class="btn btn-primary" id="btn-salvar-cliente">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+        Salvar cliente
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script src="hd-clientes.js"></script>
+  <script>
+  (function() {
+    var path = window.location.pathname;
+    // Cadastros submenu
+    var cadPages = ['clientes','estoque','servicos'];
+    if (cadPages.some(function(p){ return path.indexOf('/'+p+'/') !== -1; })) {
+      var sub = document.getElementById('sub-nav-group-cad');
+      var grp = document.getElementById('nav-group-cad');
+      var arr = document.getElementById('arrow-nav-group-cad');
+      if (sub) sub.classList.add('open');
+      if (grp) grp.classList.add('has-active');
+      if (arr) arr.innerHTML = '&#9662;';
+      document.querySelectorAll('#sub-nav-group-cad .nav-submenu-item').forEach(function(a){
+        var seg = a.getAttribute('href').replace('../','').replace('/','');
+        if (path.indexOf('/'+seg+'/') !== -1) a.classList.add('active');
+      });
+    }
+    // Funcionários submenu
+    var funcPages = ['funcionarios','folha','vale-transporte','comissionamento','ponto'];
+    if (funcPages.some(function(p){ return path.indexOf('/'+p+'/') !== -1; })) {
+      var sub = document.getElementById('sub-nav-group-func');
+      var grp = document.getElementById('nav-group-func');
+      var arr = document.querySelector('#nav-group-func .nav-arrow');
+      if (sub) sub.classList.add('open');
+      if (grp) grp.classList.add('has-active');
+      if (arr) arr.innerHTML = '&#9662;';
+      document.querySelectorAll('#sub-nav-group-func .nav-submenu-item').forEach(function(a){
+        var seg = a.getAttribute('href').replace('../','').replace('/','');
+        if (path.indexOf('/'+seg+'/') !== -1) a.classList.add('active');
+      });
+    }
+  })();
+  function toggleNavGroup(id) {
+    var sub = document.getElementById('sub-'+id);
+    var arr = document.getElementById('arrow-'+id);
+    if (!sub) return;
+    sub.classList.toggle('open');
+    if (arr) arr.innerHTML = sub.classList.contains('open') ? '&#9662;' : '&#9656;';
+  }
+  </script>
+</body>
+</html>
