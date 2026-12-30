@@ -3,6 +3,9 @@ const API_URL = 'http://localhost:3000/api';
 const getToken = () => sessionStorage.getItem('hd_token');
 
 const request = async (method, endpoint, body = null) => {
+  // Modo visitante da vitrine: responde com dados fictícios, sem servidor (shared/hd-demo.js).
+  if (window.HD_DEMO && window.HD_DEMO.isDemo()) return window.HD_DEMO.handle(method, endpoint, body);
+
   const headers = {
     'Content-Type': 'application/json',
     'Authorization': `Bearer ${getToken()}`
