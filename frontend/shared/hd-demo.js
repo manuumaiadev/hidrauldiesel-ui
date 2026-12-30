@@ -1884,6 +1884,7 @@
         background: #1B2D5B; color: #fff; font: 500 12px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
         padding: 9px 12px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
       #hd-demo-faixa b { color: #FCA5A5; font-weight: 600; }
+      #hd-demo-faixa small { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: rgba(255,255,255,.7); }
       #hd-demo-faixa button { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 6px; padding: 5px 9px; cursor: pointer; font: inherit; }
       #hd-demo-faixa button:hover { background: rgba(255,255,255,.24); }
       #hd-demo-toast { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); z-index: 99999; opacity: 0; transition: opacity .25s;
@@ -1892,7 +1893,7 @@
     document.head.appendChild(css);
     const faixa = document.createElement('div');
     faixa.id = 'hd-demo-faixa';
-    faixa.innerHTML = '<span><b>Modo visitante</b> · dados fictícios, nada é salvo</span><button type="button">Sair</button>';
+    faixa.innerHTML = '<span><b>Prévia da interface</b> com dados fictícios · nada é salvo<small>O sistema em uso hoje tem mais telas e recursos.</small></span><button type="button">Sair</button>';
     faixa.querySelector('button').addEventListener('click', () => { sessionStorage.clear(); window.location.replace('../login/'); });
     const toast = document.createElement('div');
     toast.id = 'hd-demo-toast';
