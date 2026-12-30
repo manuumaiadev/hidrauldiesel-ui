@@ -71,3 +71,10 @@ function setLoading(on) {
 [inputUser, inputPass].forEach(function (el) {
   el.addEventListener('input', function () { errorBox.textContent = ''; });
 });
+
+// ── Entrar como visitante (vitrine, sem servidor) ──
+document.getElementById('btnVisitante').addEventListener('click', function () {
+  sessionStorage.setItem('hd_token', window.HD_DEMO.TOKEN);
+  sessionStorage.setItem('hd_usuario', JSON.stringify({ id: 0, nome: 'Visitante', perfil: 'visitante' }));
+  window.location.replace('../dashboard/');
+});
